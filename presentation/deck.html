@@ -75,7 +75,7 @@
   <section class="slide dark">
     <div class="eyebrow">AMD Developer Hackathon &middot; Act II</div>
     <h1>Argus</h1>
-    <div class="lead" style="margin-top:26px">Always-on AI that watches <em>every</em> transaction &mdash; and proves it never misses the real fraud.</div>
+    <div class="lead" style="margin-top:26px">Always-on AI that watches <em>every</em> transaction, and proves it never misses the real fraud.</div>
     <div class="tag">
       <span>Track 3 &middot; Unicorn</span><span>Best use of Gemma</span><span>Gemma on AMD MI300X</span><span>+ Fireworks</span>
     </div>
@@ -84,23 +84,23 @@
 
   <section class="slide">
     <div class="eyebrow">The problem</div>
-    <h2>A judgment is needed on every event &mdash; but AI is too expensive to run on all of them.</h2>
+    <h2>A judgment is needed on every event, but AI is too expensive to run on all of them.</h2>
     <div class="stats">
       <div class="stat"><div class="v red">2%</div><div class="k">of fraud alerts actually get an AI investigation</div></div>
       <div class="stat"><div class="v red">$85M</div><div class="k">a year to LLM-judge every event on the cloud</div></div>
       <div class="stat"><div class="v red">95%</div><div class="k">of AML alerts are false positives</div></div>
       <div class="stat"><div class="v red">40%</div><div class="k">of alerts are never investigated at all</div></div>
     </div>
-    <div class="sub" style="margin-top:36px">So everyone <b>samples</b> &mdash; and the real fraud hides in the 98% nobody looks at.</div>
+    <div class="sub" style="margin-top:36px">So everyone <b>samples</b>, and the real fraud hides in the 98% nobody looks at.</div>
     <div class="foot"><span>the problem</span><span>02</span></div>
   </section>
 
   <section class="slide dark">
     <div class="eyebrow">The insight</div>
-    <h2>Turn a per-token cost into a fixed cost &mdash; then you can afford to look at everything.</h2>
+    <h2>Turn a per-token cost into a fixed cost. Then you can afford to look at everything.</h2>
     <div class="lead">Keep a cascade of small <b>Gemma</b> models resident on one GPU. Now the marginal cost of the millionth judgment is <b>~$0</b>.</div>
     <div class="line"></div>
-    <div class="sub"><b>Audit 100%, not 2%.</b> That's not a feature &mdash; it's a new category.</div>
+    <div class="sub"><b>Audit 100%, not 2%.</b> That's not a feature. It's a new category.</div>
     <div class="foot"><span>the insight</span><span>03</span></div>
   </section>
 
@@ -114,14 +114,14 @@
       <div class="arrow">&rarr;</div>
       <div class="node paid"><div class="t">Tier 3 &middot; escalate</div><div class="m">Gemma &middot; Fireworks</div><div class="c">only the uncertain ~1%</div><div class="cost">minimal</div></div>
     </div>
-    <div class="sub" style="margin-top:30px">~99% of events resolve locally for nothing. Every tier is Gemma &mdash; <b>Gemma five ways</b>.</div>
+    <div class="sub" style="margin-top:30px">~99% of events resolve locally for nothing. Every tier is Gemma, so it uses <b>Gemma five ways</b>.</div>
     <div class="foot"><span>architecture</span><span>04</span></div>
   </section>
 
   <section class="slide dark">
     <div class="eyebrow">The moat &middot; why we beat "router #4,271"</div>
     <h2>We don't just make it cheap. We prove we don't miss.</h2>
-    <div class="lead">The <b>recall-safe controller</b> reframes the goal: minimize cost <em>subject to</em> detection recall &ge; target. It rides that constraint at the lowest possible spend &mdash; and shows measured recall live.</div>
+    <div class="lead">The <b>recall-safe controller</b> reframes the goal: minimize cost <em>subject to</em> detection recall &ge; target. It rides that constraint at the lowest possible spend, and shows measured recall live.</div>
     <div class="line"></div>
     <div class="sub">A live recall gauge pinned at target is the one thing a vibe-coded demo can't fake.</div>
     <div class="foot"><span>the moat</span><span>05</span></div>
@@ -130,14 +130,14 @@
   <section class="slide">
     <div class="eyebrow">The moment</div>
     <div class="big-num">$0.0004<span style="color:var(--faint)"> vs </span><span class="red" style="color:var(--danger)">$47</span></div>
-    <div class="sub" style="margin-top:28px">A <b>$2,000</b> account-drain, hidden among 10,000 normal transactions &mdash; caught in <b>40&nbsp;ms</b> for four hundredths of a cent, blocked with a written rationale. Auditing every event on the cloud would have cost $47 and might still have missed it.</div>
+    <div class="sub" style="margin-top:28px">A <b>$2,000</b> account-drain, hidden among 10,000 normal transactions, caught in <b>40&nbsp;ms</b> for four hundredths of a cent, blocked with a written rationale. Auditing every event on the cloud would have cost $47 and might still have missed it.</div>
     <div class="foot"><span>the wow</span><span>06</span></div>
   </section>
 
   <section class="slide dark">
     <div class="eyebrow">Why it's possible &middot; AMD</div>
     <h2>The whole Gemma ladder, warm on one MI300X.</h2>
-    <div class="lead">192&nbsp;GB of HBM3 keeps every Gemma tier co-resident &mdash; routing between them is instant, and thousands of streams run on a single card. Nothing leaves the box: on-prem, private by design.</div>
+    <div class="lead">192&nbsp;GB of HBM3 keeps every Gemma tier co-resident, so routing between them is instant, and thousands of streams run on a single card. Nothing leaves the box: on-prem, private by design.</div>
     <div class="tag"><span>MI300X &middot; 192 GB</span><span>ROCm 7.2 &middot; vLLM</span><span>Gemma local + Fireworks</span><span>zero data egress</span></div>
     <div class="foot"><span>the hardware</span><span>07</span></div>
   </section>
@@ -147,7 +147,7 @@
     <h2>Audit everything. Miss nothing. Near-zero cost.</h2>
     <table>
       <tr><th>Metric</th><th class="r">Result</th></tr>
-      <tr><td>Detection recall (target 95%)</td><td class="r num">96–100%</td></tr>
+      <tr><td>Detection recall (target 95%)</td><td class="r num">96-100%</td></tr>
       <tr><td>Events escalated to a paid model</td><td class="r num">~1.5%</td></tr>
       <tr><td>Cost saved vs auditing on cloud</td><td class="r num">99.9%</td></tr>
       <tr><td>Projected at 100M events / day</td><td class="r num">$85M &rarr; $56k/yr</td></tr>
@@ -155,12 +155,25 @@
     <div class="foot"><span>results</span><span>08</span></div>
   </section>
 
+  <section class="slide">
+    <div class="eyebrow">Also on the same engine &middot; Track 1</div>
+    <h2>The same router wins the token-efficiency track.</h2>
+    <div class="lead">A general-purpose agent on the identical routing core: answer locally for free, and escalate only the hard tasks to Fireworks. Fewest tokens, above the accuracy gate.</div>
+    <table>
+      <tr><th>Track 1 agent</th><th class="r">Result</th></tr>
+      <tr><td>Accuracy on general tasks</td><td class="r num">~92%</td></tr>
+      <tr><td>Easy tasks answered locally</td><td class="r num">0 tokens</td></tr>
+      <tr><td>Reaches a paid model</td><td class="r num">only the hard few</td></tr>
+    </table>
+    <div class="foot"><span>one engine, two tracks</span><span>09</span></div>
+  </section>
+
   <section class="slide dark">
     <div class="eyebrow">The market</div>
     <h2>Fraud is just the first stream.</h2>
-    <div class="lead">The same engine watches security alerts, logs, and compliance &mdash; anywhere you need AI on every event but couldn't afford it. Services-as-software: we turn "audit 2%" into "audit everything."</div>
+    <div class="lead">The same engine watches security alerts, logs, and compliance, anywhere you need AI on every event but couldn't afford it. Services-as-software: we turn "audit 2%" into "audit everything."</div>
     <div class="tag"><span>Fraud / AML</span><span>SOC alert triage</span><span>Log / observability</span><span>Trade surveillance</span></div>
-    <div class="foot"><span>market</span><span>09</span></div>
+    <div class="foot"><span>market</span><span>10</span></div>
   </section>
 
   <section class="slide">
@@ -169,7 +182,7 @@
     <div class="line"></div>
     <div class="sub">So you can finally watch <b>everything</b>.</div>
     <div class="tag"><span>github.com/PiyushMalik01/argus-amd-hackathon</span></div>
-    <div class="foot"><span>team-1216 &middot; AMD Hackathon Act II</span><span>10</span></div>
+    <div class="foot"><span>team-1216 &middot; AMD Hackathon Act II</span><span>11</span></div>
   </section>
 
 </div>
