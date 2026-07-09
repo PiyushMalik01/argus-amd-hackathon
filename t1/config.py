@@ -14,19 +14,22 @@ from dataclasses import dataclass, field
 # runtime. Kept as a safe fallback.
 DEFAULT_LADDER = ["accounts/fireworks/models/gpt-oss-120b"]
 
-# Output-token budget by task category — code/summaries need room; factual/math
-# answers are tiny. Keeps escalated calls as short as correctness allows.
+# Output-token CEILINGS by category. gpt-oss is a reasoning model: it emits
+# reasoning tokens before the answer, so a too-small cap truncates to an empty
+# answer (a correctness bug). These are safety ceilings — the model stops early
+# when done, so a generous cap does NOT inflate tokens on easy tasks; it only
+# prevents truncation. Code/summaries get the most room.
 CATEGORY_MAX_TOKENS = {
-    "code_generation": 320,
-    "code_debugging": 320,
-    "summarization": 200,
-    "logic": 200,
-    "math": 160,
-    "ner": 96,
-    "factual_qa": 64,
-    "sentiment": 24,
+    "code_generation": 512,
+    "code_debugging": 512,
+    "summarization": 384,
+    "logic": 320,
+    "math": 256,
+    "ner": 192,
+    "factual_qa": 160,
+    "sentiment": 160,
 }
-DEFAULT_MAX_TOKENS = 160
+DEFAULT_MAX_TOKENS = 256
 
 
 @dataclass
