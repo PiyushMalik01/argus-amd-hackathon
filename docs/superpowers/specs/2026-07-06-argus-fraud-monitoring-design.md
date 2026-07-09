@@ -1,8 +1,20 @@
 # Argus — Design Spec
 
-**Date:** 2026-07-06
-**Hackathon:** AMD Developer Hackathon: ACT II (lablab.ai) — deadline **July 11, 15:00 UTC**
+**Date:** 2026-07-09 (revised) · **Deadline: July 11, 15:00 UTC (~48h left)**
+**Hackathon:** AMD Developer Hackathon: ACT II (lablab.ai)
 **Target:** Track 3 "Unicorn" (main prize) + **$6,000 "Best use of Gemma"** bonus. Optional secondary: Track 1 leaderboard reusing the core router.
+
+### Confirmed resources & hard constraints (as of 2026-07-09)
+- **AMD Developer Cloud:** team-1216 (2 members). Env: **ROCm 7.2 + vLLM 0.16.0 + PyTorch 2.9** (Jupyter notebook). Alt image: Unsloth + llama.cpp (fast LoRA).
+- **GPU quota: 8 GPU-hours per 24h** (~16h total before deadline). **Discipline: all non-GPU code (stream, controller, dashboard, cost math) is built/tested with GPU OFF; GPU is spun only for Gemma inference/fine-tune sessions.**
+- **Fireworks:** $50 credit (escalation tier).
+- **Team:** piyushmalik987, arpit13walia.
+
+### Re-scope for 48h (overrides §3/§4/§8/§10 where noted)
+- Triage tier = **prompt-based Gemma first** (guaranteed working); Unsloth LoRA fine-tune is an **upgrade only if ahead of schedule**.
+- Ladder shortened to **local Gemma (1B + 4B) + Gemma-on-Fireworks**; **drop the 27B tier**.
+- Profiling = one throughput number + `amd-smi` co-residency screenshot (full omniperf roofline only if ahead).
+- Develop the whole pipeline against a **synthetic PaySim-schema sample** (CPU) so nothing blocks on the Kaggle download; swap in real PaySim for the final run.
 
 ---
 
@@ -122,16 +134,29 @@ De-risk: pre-record the live run as fallback; hardcode nothing that changes the 
 | ROCm/MI300X setup friction | Use AMD's published Gemma-3-on-vLLM guide; validate serving Day 1. |
 | Live demo failure | Pre-recorded fallback; scripted happy path. |
 
-## 10. Build plan (phases — detail comes from the implementation plan)
+## 10. 48-hour battle plan (revised 2026-07-09)
 
-1. **Env + serving:** AMD Developer Cloud instance up; vLLM serving Gemma on MI300X; Fireworks key working; container skeleton.
-2. **Stream + Tier 1:** PaySim replayer; fine-tune Gemma-1B triage; calibrated confidence.
-3. **Cascade + escalation:** Tiers 0/2/3; uncertainty trigger; Fireworks remote tier; prompt compression.
-4. **Recall-safe controller:** canary set; PID/Lagrangian loop; live recall + cost metrics.
-5. **Dashboard + wow:** streaming UI, cost counter, recall gauge, money-shot event injection.
-6. **AMD-native proof:** AITER/FP8 toggles with before/after; omniperf roofline; `amd-smi` co-residency shot.
-7. **Package + pitch:** container finalize, repo README with "Why MI300X" + measured numbers, record video, build deck.
-8. **(Optional) Track 1:** adapt the router core to Track 1's benchmark harness for a second submission.
+**GPU-hour budget (~16h total):** ~2h serving bring-up · ~1h throughput/`amd-smi` capture · ~3–4h optional LoRA · rest reserved for the final demo run + buffer. Everything else is CPU/off-GPU.
+
+**Parallelization (2 people):**
+- **Piyush** — GPU/model track: bring up vLLM+Gemma in the notebook, wire the LLM client, Fireworks escalation, capture the AMD-native evidence, run the final demo.
+- **Arpit** — app/product track: run the CPU pieces (stream, controller, dashboard), pitch deck, demo video.
+- **Claude** — writes the code for both tracks; hands each person exact commands.
+
+**Day 1 (July 9 → 10):**
+1. *(CPU, no GPU)* Repo skeleton, config, event schema, **synthetic PaySim generator**, **stream replayer**, **cost model**, **LLM-client abstraction** (local vLLM ↔ Fireworks), **cascade orchestrator**, **recall-safe controller**. Unit-testable on CPU with a mock model.
+2. *(GPU session ~2h)* Serve **Gemma via vLLM** on MI300X (OpenAI-compatible); confirm the client hits it; validate Fireworks Gemma call. Capture throughput + `amd-smi` co-residency.
+3. *(CPU)* **Dashboard** (streaming UI: verdict feed, cost counter, recall gauge, escalation rate) against the mock, then the real endpoint.
+
+**Day 2 (July 10 → 11 AM):**
+4. Swap in **real PaySim**; tune triage prompts + escalation threshold; verify **measured recall** on held-out frauds; script the **money-shot** injection.
+5. *(optional, if ahead)* Unsloth **LoRA** fine-tune of Gemma-1B triage; AITER/FP8 before/after.
+6. **Containerize**; finalize **repo README** ("Why MI300X" + real numbers); **record ≤5-min video**; build **pitch deck** mapped to the 4 rubric criteria.
+7. Submit on lablab **before July 11 15:00 UTC** (buffer ≥2h).
+
+**Cut line (if behind):** ship #1–4 + dashboard + video/deck. Drop LoRA, AITER/FP8, roofline, Track-1 secondary.
+
+**(Optional) Track 1:** adapt the router core to Track 1's harness — only post-submission-safe.
 
 ## 11. Success criteria
 

@@ -1,0 +1,10 @@
+# Argus — core dependencies (CPU-side; no GPU required for these)
+openai>=1.40.0          # OpenAI-compatible client for local vLLM + Fireworks
+fastapi>=0.110.0        # dashboard backend
+uvicorn[standard]>=0.27.0
+websockets>=12.0        # live dashboard streaming
+pydantic>=2.6.0
+python-dotenv>=1.0.0
+rich>=13.7.0            # pretty CLI output for the terminal demo
+pandas>=2.2.0           # PaySim CSV loading
+pytest>=8.0.0

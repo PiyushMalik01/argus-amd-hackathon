@@ -1,0 +1,24 @@
+# Data (PaySim is large; don't commit)
+data/
+*.csv
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets
+.env
+*.key
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Artifacts
+*.mp4
+*.mov
+dist/
