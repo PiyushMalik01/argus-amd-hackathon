@@ -22,3 +22,7 @@ venv/
 *.mp4
 *.mov
 dist/
+
+# dev screenshots / browser automation
+*.png
+.playwright-mcp/
