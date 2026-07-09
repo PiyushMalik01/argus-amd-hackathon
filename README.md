@@ -6,8 +6,8 @@
 > would cost up to **$85M/year**. Argus audits **100% for the price of
 > electricity**, a fine-tuned local **Gemma** cascade on one **AMD MI300X**
 > handles ~99% of events at **$0**, escalates only the uncertain minority to
-> **Gemma-on-Fireworks**, and *proves on a live gauge that it never misses the
-> real ones.*
+> **a stronger model on Fireworks**, and *proves on a live gauge that it never
+> misses the real ones.*
 
 **Tracks:** Unicorn (product) · **Best use of Gemma** · built on AMD Developer Cloud (MI300X, ROCm, vLLM) + Fireworks.
 
@@ -40,7 +40,7 @@ cost of the millionth judgment is ~$0, so you can finally afford to look at
    stream           (0 tokens)              │                                            │
                                             │  recall-safe controller sets this boundary │
                                             ▼                                            │
-                                   uncertain ~1-2%  ──►  Tier 3: Gemma-on-Fireworks ──────┘
+                                   uncertain ~1-2%  ──►  Tier 3: stronger model (Fireworks) ┘
                                                           (the only paid calls)
                                             │
                                             ▼
@@ -56,7 +56,7 @@ cost of the millionth judgment is ~$0, so you can finally afford to look at
    controller watches rolling recall on labeled canaries and rides the constraint
    at minimum cost. A live recall gauge pinned at target is **un-fakeable**.
    *(cf. OmniRouter KDD'25, HybridFlow, PILOT, Speculative Cascades ICLR'25.)*
-3. **Gemma five ways** → local triage ladder + Fireworks escalation ("Best use of Gemma").
+3. **Gemma-native local cascade** → the local tiers that handle ~99% of events are all Gemma on AMD ("Best use of Gemma").
 4. **Honest AMD-native story**, the whole ladder stays warm on one 192 GB card;
    framed as *consolidation/headroom*, backed by `amd-smi` + tokens/sec evidence.
 
