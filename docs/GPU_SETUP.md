@@ -1,4 +1,4 @@
-# GPU bring-up — serve Gemma on the AMD MI300X notebook
+# GPU bring-up, serve Gemma on the AMD MI300X notebook
 
 **Goal:** turn on real Gemma with the fewest GPU-minutes. Everything here is
 copy-paste. Do it in ONE focused session; the app + dashboard already work, so
@@ -12,7 +12,7 @@ this is only about pointing them at real models.
 ## 0. What we're wiring
 
 - **Tier 1 (triage, every event):** small **local Gemma** served by vLLM on the MI300X → 0 remote tokens.
-- **Tier 3 (escalate, the uncertain ~1–2%):** **Gemma on Fireworks** → the only paid calls.
+- **Tier 3 (escalate, the uncertain ~1-2%):** **Gemma on Fireworks** → the only paid calls.
 
 This is `ARGUS_MODE=hybrid`.
 
@@ -33,7 +33,7 @@ vllm serve google/gemma-3-4b-it \
 Wait for `Application startup complete` / `Uvicorn running on ...:8000`.
 
 - **Even-cheaper story (optional):** swap `gemma-3-4b-it` → `gemma-3-1b-it`. Smaller,
-  faster, stronger "tiny local model" narrative — but validate recall (§4) before trusting it.
+  faster, stronger "tiny local model" narrative, but validate recall (§4) before trusting it.
 - **AMD-native perf flags (optional, only if ahead):**
   `VLLM_ROCM_USE_AITER=1 VLLM_USE_TRITON_FLASH_ATTN=0` before `vllm serve` to force the
   AITER + CK FlashAttention paths; capture tokens/sec before/after for the deck.
@@ -50,7 +50,7 @@ export FIREWORKS_API_KEY=<your-key>
 export FIREWORKS_MODEL=accounts/fireworks/models/gemma-3-27b-it
 ```
 
-## 3. Validate both endpoints (cheap — 2 calls)
+## 3. Validate both endpoints (cheap, 2 calls)
 
 ```bash
 python scripts/validate_gpu.py
@@ -69,7 +69,7 @@ python run_demo.py --paysim data/paysim.csv --n 5000
 Watch **recall (canary)** and **recall (all fraud)**. If recall sits below target,
 the controller will lower the threshold automatically; if escalation climbs too
 high, raise `ARGUS_RECALL_TARGET` trade-off or improve the triage prompt.
-Record the final numbers — they go straight into the deck.
+Record the final numbers, they go straight into the deck.
 
 ## 5. Run the dashboard for the demo
 
@@ -98,5 +98,5 @@ tokens/sec number from §1 is enough for the "we actually used the hardware" sto
 | vLLM OOM | lower `--gpu-memory-utilization` to 0.8 or `--max-model-len 2048` |
 | Gemma model not found | check exact HF id; you may need `huggingface-cli login` for gated Gemma |
 | Fireworks 404 | verify `FIREWORKS_MODEL` exists in your account's model list |
-| Triage returns 0.5 always | model isn't emitting JSON — shorten prompt / lower temperature (already 0) |
+| Triage returns 0.5 always | model isn't emitting JSON, shorten prompt / lower temperature (already 0) |
 | Empty rationale | raise escalate `max_tokens` (in `llm_client.OpenAICompatClient.investigate`) |
