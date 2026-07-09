@@ -1,26 +1,22 @@
 # Argus-T1 — Hybrid Token-Efficient Routing Agent (Track 1 submission container).
 #
-# The agent answers as many tasks as possible with a LOCAL model (0 Fireworks
-# tokens) and escalates only the uncertain ones to Fireworks. Point it at a local
-# OpenAI-compatible endpoint and set the Fireworks env vars at run time.
+# Reads /input/tasks.json, writes /output/results.json. The scoring harness
+# provides FIREWORKS_BASE_URL, FIREWORKS_API_KEY and ALLOWED_MODELS at run time.
+#
+# Default config: T1_LOCAL_MODE=none  -> escalate every task to Fireworks. This
+# is the guaranteed-to-qualify baseline (no local model to crash). Switch to
+# T1_LOCAL_MODE=endpoint (with a bundled local model) to cut tokens and win the
+# fewest-tokens ranking.
 FROM python:3.12-slim
 
 WORKDIR /app
-COPY requirements.txt .
 RUN pip install --no-cache-dir openai
-
 COPY t1 ./t1
 
-# Scoring env (provided by the standardized environment):
-#   FIREWORKS_BASE_URL, FIREWORKS_API_KEY
-# Local model (0 scored tokens):
-#   T1_MODE=real  T1_LOCAL_BASE_URL=http://localhost:8000/v1  T1_LOCAL_MODEL=google/gemma-3-4b-it
-# Task/answer paths:
-#   T1_TASKS=/data/tasks.jsonl  T1_OUT=/data/answers.jsonl
 ENV T1_MODE=real \
-    T1_TASKS=/data/tasks.jsonl \
-    T1_OUT=/data/answers.jsonl \
+    T1_LOCAL_MODE=none \
+    T1_INPUT=/input/tasks.json \
+    T1_OUTPUT=/output/results.json \
     PYTHONUNBUFFERED=1
 
-# Adapt this to the scorer's exact invocation if it differs.
-CMD ["sh", "-c", "python -m t1.harness --tasks \"$T1_TASKS\" --out \"$T1_OUT\""]
+CMD ["python", "-m", "t1.harness"]
