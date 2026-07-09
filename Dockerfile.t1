@@ -1,0 +1,26 @@
+# Argus-T1 — Hybrid Token-Efficient Routing Agent (Track 1 submission container).
+#
+# The agent answers as many tasks as possible with a LOCAL model (0 Fireworks
+# tokens) and escalates only the uncertain ones to Fireworks. Point it at a local
+# OpenAI-compatible endpoint and set the Fireworks env vars at run time.
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir openai
+
+COPY t1 ./t1
+
+# Scoring env (provided by the standardized environment):
+#   FIREWORKS_BASE_URL, FIREWORKS_API_KEY
+# Local model (0 scored tokens):
+#   T1_MODE=real  T1_LOCAL_BASE_URL=http://localhost:8000/v1  T1_LOCAL_MODEL=google/gemma-3-4b-it
+# Task/answer paths:
+#   T1_TASKS=/data/tasks.jsonl  T1_OUT=/data/answers.jsonl
+ENV T1_MODE=real \
+    T1_TASKS=/data/tasks.jsonl \
+    T1_OUT=/data/answers.jsonl \
+    PYTHONUNBUFFERED=1
+
+# Adapt this to the scorer's exact invocation if it differs.
+CMD ["sh", "-c", "python -m t1.harness --tasks \"$T1_TASKS\" --out \"$T1_OUT\""]
