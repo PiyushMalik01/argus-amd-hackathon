@@ -62,13 +62,17 @@ class FireworksBackend:
 
     def generate(self, prompt: str, system: Optional[str] = None,
                  max_tokens: int = 96, temperature: float = 0.0,
-                 model: Optional[str] = None) -> Generation:
+                 model: Optional[str] = None, reasoning_effort: Optional[str] = None) -> Generation:
         model = model or self.ladder[0]
         messages = ([{"role": "system", "content": system}] if system else []) + \
                    [{"role": "user", "content": prompt}]
-        resp = self._client.chat.completions.create(
-            model=model, messages=messages, max_tokens=max_tokens, temperature=temperature,
-        )
+        kw = dict(model=model, messages=messages, max_tokens=max_tokens, temperature=temperature)
+        try:
+            # gpt-oss reasoning models: keep reasoning minimal to save tokens.
+            resp = self._client.chat.completions.create(
+                extra_body={"reasoning_effort": reasoning_effort} if reasoning_effort else {}, **kw)
+        except Exception:
+            resp = self._client.chat.completions.create(**kw)
         u = resp.usage
         g = Generation(
             text=(resp.choices[0].message.content or "").strip(),
@@ -118,7 +122,8 @@ class MockFireworksBackend:
         self.total_tokens = 0
         self.n_calls = 0
 
-    def generate(self, prompt: str, system=None, max_tokens=96, temperature=0.0, model=None) -> Generation:
+    def generate(self, prompt: str, system=None, max_tokens=96, temperature=0.0,
+                 model=None, reasoning_effort=None) -> Generation:
         model = model or self.ladder[0]
         task = self._by_prompt.get(prompt)
         rng = random.Random(_seed(prompt, 99))
@@ -137,10 +142,13 @@ class MockFireworksBackend:
 
 
 def build_backends(settings, tasks: Optional[list[Task]] = None):
-    """Return (local_backend, fireworks_backend) per the configured mode."""
+    """Return (local_backend_or_None, fireworks_backend) per the configured mode."""
     if settings.mode == "mock":
         tasks = tasks or []
         return MockLocalBackend(tasks), MockFireworksBackend(tasks, settings.ladder)
-    local = LocalBackend(settings.local_base_url, settings.local_api_key, settings.local_model)
     fw = FireworksBackend(settings.fireworks_base_url, settings.fireworks_api_key, settings.ladder)
+    # local_mode "none" -> escalate everything to Fireworks (guaranteed to run).
+    local = None
+    if settings.local_mode == "endpoint":
+        local = LocalBackend(settings.local_base_url, settings.local_api_key, settings.local_model)
     return local, fw
