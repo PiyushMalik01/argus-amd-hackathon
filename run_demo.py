@@ -96,7 +96,7 @@ def main():
     ann = cost.project_annual(events_per_day=100_000_000)
     console.print(
         f"\n[bold]At 100M events/day:[/] cloud-audit-everything = "
-        f"[red]${ann['baseline']/1e6:,.1f}M/yr[/]  →  Argus = "
+        f"[red]${ann['baseline']/1e6:,.1f}M/yr[/]  ->  Argus = "
         f"[green]${ann['actual']/1e6:,.2f}M/yr[/]"
     )
 
