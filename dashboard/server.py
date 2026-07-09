@@ -70,21 +70,30 @@ def _run(q: "queue.Queue", stop: threading.Event):
 
     import time
     caught = total_fraud = 0
+    hero_shown = False
     delay = 1.0 / EPS if EPS > 0 else 0.0
+    # Real data has genuine labeled frauds, so the money-shot is a REAL caught
+    # fraud, not an injected one. Only the synthetic demo injects a scripted event.
+    use_synthetic = not (PAYSIM and Path(PAYSIM).exists())
 
     for i, ev in enumerate(with_canaries(_base_stream(), every=40)):
         if stop.is_set():
             break
-        if i == HERO_AT:
+        if use_synthetic and i == HERO_AT and not hero_shown:
             hero = _hero_event(event_id=999_000 + i)
             v = cascade.process(hero)
+            hero_shown = True
             q.put(_msg(hero, v, cost, controller, caught + (v.label == "fraud"),
                        total_fraud + 1, hero=True))
         v = cascade.process(ev)
+        is_hero = False
         if ev.is_fraud:
             total_fraud += 1
-            caught += v.label == "fraud"
-        q.put(_msg(ev, v, cost, controller, caught, total_fraud))
+            if v.label == "fraud":
+                caught += 1
+                if not use_synthetic and not hero_shown:   # first real caught fraud
+                    is_hero = hero_shown = True
+        q.put(_msg(ev, v, cost, controller, caught, total_fraud, hero=is_hero))
         if delay:
             time.sleep(delay)
     q.put({"type": "done"})
